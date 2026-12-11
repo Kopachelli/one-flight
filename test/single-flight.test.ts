@@ -91,3 +91,26 @@ test('single() helper dedupes on shared instance', async () => {
   assert.equal(calls, 1);
   assert.deepEqual([a, b], [42, 42]);
 });
+
+test('single() with options dedupes across separate calls', async () => {
+  let calls = 0;
+  const task = async () => { calls++; await tick(); return calls; };
+  // Two separate single() invocations with equivalent options must share
+  // one execution — before 0.2.0 each call built its own instance.
+  const [a, b] = await Promise.all([
+    single('opt-key', task, { ttlMs: 50 }),
+    single('opt-key', task, { ttlMs: 50 }),
+  ]);
+  assert.equal(calls, 1);
+  assert.deepEqual([a, b], [1, 1]);
+});
+
+test('single() with options honors ttl replay across calls', async () => {
+  let calls = 0;
+  const task = async () => ++calls;
+  const first = await single('ttl-key', task, { ttlMs: 1000 });
+  const second = await single('ttl-key', task, { ttlMs: 1000 });
+  assert.equal(first, 1);
+  assert.equal(second, 1);
+  assert.equal(calls, 1);
+});

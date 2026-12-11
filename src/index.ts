@@ -98,10 +98,25 @@ export class SingleFlight {
 /** Shared default instance for simple use. */
 export const flight = new SingleFlight();
 
+const optionInstances = new Map<string, SingleFlight>();
+
 /**
  * One-shot helper: dedupe `key` on the shared instance.
- * For per-scope isolation prefer `new SingleFlight(...)`.
+ *
+ * Instances are memoized by `ttlMs`/`maxEntries`: repeated calls with the
+ * same option values share one SingleFlight, so dedupe actually applies
+ * across calls. (Before 0.2.0, passing options created a fresh instance per
+ * call — which silently disabled dedupe.) If you need a custom clock or
+ * guaranteed isolation, use `new SingleFlight(...)` directly.
  */
 export function single<T>(key: string, task: () => Promise<T>, options?: FlightOptions): Promise<T> {
-  return (options ? new SingleFlight(options) : flight).run(key, task);
+  if (!options) return flight.run(key, task);
+  if (options.now) return new SingleFlight(options).run(key, task);
+  const k = `${options.ttlMs ?? 0}|${options.maxEntries ?? 1000}`;
+  let inst = optionInstances.get(k);
+  if (!inst) {
+    inst = new SingleFlight(options);
+    optionInstances.set(k, inst);
+  }
+  return inst.run(key, task);
 }

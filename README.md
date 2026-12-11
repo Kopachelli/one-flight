@@ -36,7 +36,7 @@ flight.size: number
 flight.clear(): void
 ```
 
-`single(key, task, options?)` is a one-shot helper on a shared instance — prefer a named `SingleFlight` per scope in real code.
+`single(key, task, options?)` is a one-shot helper backed by a memoized instance per options signature — dedupe works correctly across calls. Prefer a named `SingleFlight` per scope in real code.
 
 ## When NOT to use it
 
