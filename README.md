@@ -1,5 +1,7 @@
 # single-flight
 
+[![npm](https://img.shields.io/npm/v/one-flight)](https://www.npmjs.com/package/one-flight) [![minzip](https://img.shields.io/bundlephobia/minzip/one-flight)](https://bundlephobia.com/package/one-flight) [![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](https://www.npmjs.com/package/one-flight?activeTab=dependencies)
+
 Collapse concurrent duplicate async work into one execution. Zero dependencies, works in Node and edge runtimes.
 
 ```ts
