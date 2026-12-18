@@ -1,6 +1,6 @@
 {
   "name": "one-flight",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Collapse concurrent duplicate async work into one execution. In-flight dedupe plus optional result reuse window for agent runtimes, job workers, and cache stampede protection.",
   "keywords": [
     "idempotency",

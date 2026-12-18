@@ -40,6 +40,8 @@ flight.clear(): void
 
 `single(key, task, options?)` is a one-shot helper backed by a memoized instance per options signature — dedupe works correctly across calls. Prefer a named `SingleFlight` per scope in real code.
 
+One exception: passing `now` bypasses the memoization entirely — every call gets a fresh instance, so nothing is deduped across calls. That is deliberate: custom clocks are for tests, and shared state with a fake clock would leak between them. If you need a custom clock *and* working dedupe, construct one `new SingleFlight(...)` and reuse it.
+
 ## When NOT to use it
 
 - You need durable dedupe across processes/restarts → look at `effect-ledger` (same author).
