@@ -1,11 +1,11 @@
-# single-flight
+# one-flight
 
 [![npm](https://img.shields.io/npm/v/one-flight)](https://www.npmjs.com/package/one-flight) [![minzip](https://img.shields.io/bundlephobia/minzip/one-flight)](https://bundlephobia.com/package/one-flight) [![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](https://www.npmjs.com/package/one-flight?activeTab=dependencies)
 
 Collapse concurrent duplicate async work into one execution. Zero dependencies, works in Node and edge runtimes.
 
 ```ts
-import { SingleFlight } from 'single-flight';
+import { SingleFlight } from 'one-flight';
 
 const flight = new SingleFlight();
 
@@ -21,7 +21,7 @@ const results = await Promise.all(
 
 Cache stampedes and thundering herds are the classic failure mode of "check cache → miss → fetch". The Cache API, `Map`-based caches, and most memoize helpers don't dedupe *in-flight* work — N concurrent misses all fetch.
 
-`single-flight` is the missing primitive:
+`one-flight` is the missing primitive:
 
 - **In-flight dedupe** — concurrent callers for the same key share one promise.
 - **Honest failures** — rejections propagate to every waiter and are never cached; the next call retries fresh.
